@@ -130,3 +130,5 @@ for all 11 models). Every brake test and phantom test of v8 to v14 so far drove 
 - `v16b-p1/` (experiment, 2026-11-28, published before its tests): v16a-p1 fine-tuned 4000 more steps on the same data with training clips that turn tighter than 500 m drawn 8 times as often (21% of what was drawn).
 
 - `v17-p1/` v17, first pass: trained from v16b-p1 on everything v16 had with every plan's speeds as the gliding expert (glide.js) plans them, plus bend worlds 101-152 and new drives labelled by the gliding expert. Published before its tests.
+
+- `v17b-p1/` v17b, first pass: v17-p1 fine-tuned 12000 steps on v17's data plus v17-p1's own drives into braking, stopping and stop-and-go traffic with a safety driver who stepped in only once stopping would take 5.5-7 m/s² (so it got late, and learned the expert's hard braking there), those moments drawn twice as often. Published before its tests.
