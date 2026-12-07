@@ -20,3 +20,5 @@ WebP textures at most 1024 px; tools/optimize-cars.sh), repainted in the traffic
 - `silverado.glb`: 2019 Chevy Silverado by David_Holiday (https://sketchfab.com/David_Holiday), CC Attribution. https://sketchfab.com/3d-models/2019-chevy-silverado-a0faa0f4de6d4830b3d2ef34442abae4
 - `ram.glb`: Dodge Ram 1500 2007 by David_Holiday (https://sketchfab.com/David_Holiday), CC Attribution. https://sketchfab.com/3d-models/dodge-ram-1500-2007-7e099001a6204ea1a585d1b33d68bde4
 - `mustang.glb`: Ford Mustang Shelby GT500 by Jiaxing (https://sketchfab.com/saitoyang), CC Attribution. https://sketchfab.com/3d-models/ford-mustang-shelby-gt500-0eaa7a16796540f29461ddae05ecdeb3
+- `s5.glb`: 2019 Audi S5 Sportback by Galaxy Car Showroom (https://sketchfab.com/adrianaflak09), CC Attribution. https://sketchfab.com/3d-models/2019-audi-s5-sportback-e20acc33be2442e5a5d7a81da831e058
+- `blazer.glb`: 2019 Chevrolet Blazer RS by Ddiaz Design (https://sketchfab.com/ddiaz-design), CC Attribution. https://sketchfab.com/3d-models/2019-chevrolet-blazer-rs-eb7c24b2f1ab4fc6834b81b89bd3901f
