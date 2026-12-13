@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "default": "v23-arch-p1",
+  "models": {
+    "v0": {
+      "label": "v0: the first, from 60 expert drives"
+    },
+    "v1": {
+      "label": "v1: v0 taught to brake and speed up harder"
+    },
+    "v2": {
+      "label": "v2: v1 taught on stopped cars, slow traffic and braking"
+    },
+    "v3": {
+      "label": "v3: v2 without the speed in its memory (brakes for what it sees)"
+    },
+    "v4": {
+      "label": "v4: v3 taught by its own mistakes (DAgger)"
+    },
+    "v5": {
+      "label": "v5: v4 with a second round of its mistakes and the outer lanes"
+    },
+    "v6": {
+      "label": "v6: v5 also asked how far the car ahead is (drives as v5)"
+    },
+    "v7": {
+      "label": "v7: v6 with a zoomed view of the road ahead (drives as v6, twice the download)"
+    },
+    "v8": {
+      "label": "v8: v7 also seeing the road ahead as it was 2 s before (drives as v7)"
+    },
+    "v9": {
+      "label": "v9: v8 with eyes taught apart to judge the car ahead (drives as v8)"
+    },
+    "v10": {
+      "label": "v10: v9 trained on many more stopped cars, wrecks and traffic (first to slow for a far stopped car, gently)"
+    },
+    "v11": {
+      "label": "v11: v10 taught a brisker expert (quicker up to speed, brakes harder; still slows too late for a stopped car far ahead)"
+    },
+    "v12": {
+      "label": "v12: v11 taught to hold speed when a faster car cuts in or the car ahead swerves out (better than v11; still hits stopped cars, harder than v11)"
+    },
+    "v12b": {
+      "label": "v12b (experiment): v12 trained with varied pictures and a heavier cost for braking too little (brakes harder and a little earlier; more braking for nothing; still hits stopped cars)"
+    },
+    "v12c": {
+      "label": "v12c (experiment): v12b with its zoomed view learning too (starts braking for stopped cars earlier than v12b, about 80 m out; more braking for nothing; still hits stopped cars)"
+    },
+    "v13-p1": {
+      "label": "v13-p1 (experiment): v12c trained on new stopped-traffic recordings, all body styles, varied pictures (fewer crashes, stays in lane in the pickup; brakes for nothing in heavy traffic, more than v12; still hits stopped cars)"
+    },
+    "v13-p2": {
+      "label": "v13-p2 (experiment): v13-p1 one more pass (brakes for nothing in heavy traffic, more than v12: slows to 30 mph behind faster cars; still hits stopped cars)"
+    },
+    "v14-p1": {
+      "label": "v14-p1 (experiment): v13-p2 with moving-car twins, heavy traffic and jams; still brakes for nothing in heavy traffic as often as v13-p2 (30% of the time, 2 crashes in 12 drives); brake test to come"
+    },
+    "v14-p2": {
+      "label": "v14-p2 (experiment): v14-p1 one more pass; re-tested with the fixed zoomed view (12 drives each, the calm expert riding along): brakes for nothing 8% of the time in heavy traffic, 1 crash in heavy traffic and 1 in stop-and-go; brake test to come"
+    },
+    "v15": {
+      "label": "v15 (experiment): v14-p2 retaught by a calmer expert plus its own stop-and-go and cut-in mistakes. Smoother than v14-p2 in stop-and-go (15% fewer gas/brake switches, 40% less harsh, no crashes in 12 drives against 1) but in heavy traffic brakes for nothing a little more (9% against 8%) with 2 crashes in 12 drives against 1; brake test to come"
+    },
+    "v23-p1": {
+      "label": "v23-p1 (7-camera, pass 1 — eval gates running): first full 7-camera 10-view highway model built on the 12 s Attention + K=12 structured Template Paths with same-lane smooth blending (kills 0->-2.7 m/s² braking cliffs & progress stalls), 4-output lead head (gap, closing, decel, brake lights), blinker head, stalk request conditioning, and surround occupancy aux head. Held-out val: braking -2.85 vs expert -2.90 m/s² (98%, -2.93 held), holding -0.074 m/s² (-0.011 on k-emerg), side 1s 6.1 cm (best-of-12: 1.9 cm), ramps 76.8% mode acc. Closed-loop eval gates running now; DAgger v23-p2 to follow."
+    },
+    "v23-p2": {
+      "label": "v23-p2 (7-camera, tested, not recommended): v23-arch-p1 retrained on about 420 7-camera runs from the causal teacher. Against v23-arch-p1 (in brackets) it brakes too late for stopped or braking traffic: braking semi at 55 m, stopped 1/6 (6/6); stopped car at 27 m, 0/6 (4/6); at 18 m, 1/6 (0/6). It brakes at -6 to -7 m/s² when the car ahead pulls away into another lane (-3), and never brakes firmly for faster cut-ins or cars easing off. Phantom braking in heavy traffic 7.1% (4.3%), 17.8 brakes per 10 min (6.7). It left its lane in all 3 world-4 bend drives (v23-arch-p1 once), and the stalk does not move it to the next lane. Replaced by v24."
+    },
+    "v24": {
+      "label": "v24 (7-camera, tested, experiment, not for daily driving): v23-p2 fine-tuned for sooner, harder braking, closing speed, bend centring and the stalk. Against v23-p2 (in brackets), emergency stops are much better: braking semi at 55 m, stopped 6/6 (1/6); stopped car at 27 m, 4/6 (0/6); at 18 m, 3/6 (1/6). It reacts in 0.85 s (3.4) in heavy traffic and 0.38 s (1.75) in stop-and-go, with 1 crash (3). But it brakes far too often: braking for nothing 16.9% of the time in heavy traffic (7.1%; v23-arch-p1 4.3%), 35 brakes per 10 min (18), harsh braking 16% (3%). It slams about -8 m/s² when a car ahead eases off, pulls away or cuts in fast, where the expert barely brakes, because its emergency braking plan wins too easily. It still left its lane in 3 of 3 world-4 bend drives, and the stalk still does not change lanes."
+    },
+    "v25-p4": {
+      "label": "v25-p4 (front camera only, tested, experiment): v23-arch-p1 retrained on its own mistakes over 4 passes. The calmest so far; against v23-arch-p1 (in brackets), heavy traffic: braking for nothing 3.6% of the time (5.3%), 4.2 brakes per 10 min (10.0), harsh braking 5.6% (7.0%), no crashes in 6 drives (0). Stop-and-go: 7.0 gas/brake flips per min (7.4), reacts in 0.25 s (0.45), 1 crash in 6 drives (0). But it brakes too late for close emergencies: braking semi at 55 m, stopped 5/6 (6/6); stopped car at 27 m, 3/6 (4/6); at 18 m, 0/6 (0/6). Left its lane once in 6 world-4 bend drives (0). No side cameras, so the stalk does nothing. Next: v26, the same driver given all 7 cameras."
+    },
+    "v26-s3": {
+      "label": "v26-s3 (7-camera, tested, experiment, not recommended): v25-p4 grown to all 7 cameras (10 views) with K=12 structured Template Paths, 4-output lead head, neural blinker and stalk conditioning, trained over 3 stages plus 60-run DAgger. Better than v24 in heavy traffic (9.7% phantom braking vs 16.9%, 17.6 brakes per 10 min vs 35.1, 11.2% harsh vs 15.6%, 0 crashes) and stops 6/6 for braking semi (55 m) and stopped car (27 m), 2/6 at 18 m. Still much worse than single-camera models (v23-arch-p1: 5.3% phantom, 10.0 brakes/10 min; v25-p4: 3.6%, 4.2): slams on fast cut-ins (-1.6 to -6.6 m/s²) and pullaways (-3.5 to -7.6), smooth ease 3/6, curve understeer/right drift, and emergency braking capped around -6 to -6.9 m/s² in close stops. v23-arch-p1 stays the default."
+    },
+    "v27-p1": {
+      "label": "v27-p1 (7-camera, pass 1 — superseded by v27-p2, not default): first v27 architecture (2x4 front + FPN tele 0.15/0.40/0.80 s motion + 1x4 blind-spot surround + Factorized K=5 Path-Speed head). Proved 5.4x lower heavy-traffic phantom braking (1.8% vs v26-s3 9.7%, jerk 0.86, smooth-ease 5/6) and 0/2 blind-spot crashes, but understeered on curves (5/6 phantom lane exits, 6/6 bends), braked too softly close up (5/6 stopgo crashes, 0/6 at 27 m / 18 m), and kept stalk LCs frozen."
+    },
+    "v27-p2": {
+      "label": "v27-p2 (7-camera, pass 2 — preview, best 7-cam yet, not default): v27-p1 + split 20 Hz front / 10 Hz surround vision (faster WebGPU + explicit tensor disposal), wide-cam 0.15/0.40 s close-range looming, 1.5 m unclamped close gap, lead_gate, req_occ_gate, and curve/nudge lateral weighting. Against v26-s3/s2 (in brackets): heavy traffic 0 lane exits, 6.4% phantom (9.7%), 10.9 brakes/10 min (17.6), 4.8% harsh (11.2%), jerk 1.02 (1.69), 2 crashes; stop-and-go 0.97 jerk / 5.5% harsh (smoothest ever, beats 1-cam), 1 crash (1); sharp bends 2/6 left lane (4/6; v27-p1 6/6); brakes semi-55m 6/6 (-9.6 m/s² ABS), 27m 3/6, 18m 2/6, smooth-ease 2/6; lc-ramps 0/14 crashes with working 4.9 s clear stalk LC, safe wait-and-go fast-rear LC, and clean on/off-ramps. DAgger pass v27-p3 next; v23-arch-p1 stays the default.",
+      "minRuntime": 1
+    },
+    "v23-arch-p1": {
+      "label": "v23-arch-p1 (new architecture): 12 s sliding multi-rate Attention memory + 8 speed-relative Template Paths (replaces 2 s GRU + single head), trained on v22 data from v22-p1 vision. Tested with tilt on against v22-p1: same 19.8 plans/s speed; gas/brake switches 7.4/min (13.4) real time, 7.5 (11.4) heavy traffic, 7.4 (12.1) stop-and-go; heavy-traffic phantom braking 4.3% (11.4%), 6.7 brakes/10 min (22.2); switch-on brake gone (-0.3 vs -5.3 m/s²); 0/5 real-time crashes (closest 1.8 vs 1.1 m), closing err after lead change 2.40 m/s (3.46); bends 1/15 departures each. Rough edges (pass 1, no new DAgger): 1/12 stopped-car 2 mph bumper tap (0/12), 1/12 crash each in heavy traffic (close cut-in) and stop-and-go (0/12), slightly firmer on cut-ins."
+    },
+    "v22-p1": {
+      "label": "v22-p1 (recommended): v21-p1 retrained for the camera tilting on the car's springs (the cause of the bouncy throttle), plus its own cut-in, stopped-car and sharp-bend drives. Tested with the tilt on against v21-p1: gas/brake switches a minute 12.4 (27.5) real time, 11.4 (39.4) heavy traffic, 12.1 (29.9) stop-and-go; harsh braking 6% (22%); reacts in 1.1 s (2.4); phantom braking 1.9% (3.5%) real time; stopped car ahead 0/12 crashes (3/12) and can still brake at -8 m/s². Not better: still brakes > 2 m/s² for faster cars cutting in about as often (24/42 vs 25/42); slow to notice a slower car changing in close ahead (2 crashes in 5 real-time drives, v21-p1 0, same blind spot seen in v21-p1); sharp bends the same (1/15 left the lane each), carries more speed into them, and an occasional hard brake for a car in the next lane on a bend."
+    },
+    "v21-p1": {
+      "label": "v21-p1 (experiment): v20-p1 retrained on corrected car-ahead answers (a labelling bug had taught phantom braking) and made to use its 0.25 s motion input. Tested: stopped traffic revealed by a car leaving 1/12 crashes (v19-p1 9, v18-p1 11), late stops 4/12 (6), more room for slow cut-ins, fewer brakes for faster ones (8/18 vs 13). But it brakes more in everyday traffic: firm early braking (about -2 m/s²) for slower cars 30-60 m ahead and a hard brake when switched on close behind a car; real-time drives braked for nothing 1.7% of the time vs v19-p1 0.4%. Best in emergencies; v19-p1 stays the smoother daily driver"
+    },
+    "v20-p1": {
+      "label": "v20-p1 (experiment): v18-p1 with a 0.25 s motion input it barely learned to use. Tested: crashed into stopped traffic revealed by a car leaving in 6 of 12 runs (v19-p1 9, v18-p1 11), car ahead braking 5/30 as v19-p1, late stops 5/12 (6); but brakes for nothing more in heavy traffic (8.1% of the time vs v19-p1 6.1%, 17.5 brakes per 10 min vs 11.7), 1 crash there, and still brakes for some faster cut-ins. v19-p1 is the smoother daily driver"
+    },
+    "v19-p1": {
+      "label": "v19-p1 (experiment): v18-p1 given more practice with slow cars coming over, cut-ins, braking and stopped traffic. No crashes in the heavy-traffic and stop-and-go tests (v18-p1 1 and 2); brakes for nothing less than v18-p1 (6.1% of the time in heavy traffic, v18-p1 8.7%, v17b-p1 4.3%); gives slow cut-ins more room (closest 3.9 m, v18-p1 0.9). Emergency braking about v18-p1's (car ahead brakes: 5 of 30 crashes, same; emergency stops: 15 of 24, v18-p1 16) but slower to react in stop-and-go (1.6 s, v18-p1 1.05). Brakes more for faster cars cutting in (33 of 42, v18-p1 26). Still brakes too softly when it must stop hard."
+    },
+    "v18b-p1": {
+      "label": "v18b-p1 (experiment): v18-p1 eased back to brake for nothing less. In heavy traffic close to v17b-p1 (braking for nothing 4.9% of the time, v17b-p1 4.3%; as smooth) while reacting sooner (1.3 s, v17b-p1 2.45). But its emergency braking is back to v17b-p1's (10 of 30 crashes when the car ahead brakes, 18 of 24 emergency stops), slower to react in stop-and-go (2.0 s, 1.5), and once let off the brake 2 m behind a slow car. Drive it on the Low graphics preset"
+    },
+    "v18-p1": {
+      "label": "v18-p1 (experiment): v17b-p1 taught to brake early and firmly when stopping gets urgent. Reacts much sooner: when the car ahead brakes it starts in 0.25 s (v17b-p1 1.6 s), 5 crashes in 30 such brake tests (v17b-p1 9); in heavy traffic 1.2 s to react (2.45). But brakes for nothing twice as often in heavy traffic (8.7% of the time, v17b-p1 4.3%) and is less smooth. Still hits the car ahead in 16 of 24 emergency stops. Drive it on the Low graphics preset: on High it looks only 4-6 times a second and reacts late"
+    },
+    "v17b-p1": {
+      "label": "v17b-p1 (experiment, best so far for following): v17-p1 taught to brake hard when it is late. 12 drives each in heavy traffic and in stop-and-go: no crashes (v17-p1 5 and 5, v16b-p1 2 and 2), braking for nothing 4% of the time as v17-p1 (v16b-p1 11%), a little less smooth than v17-p1 but smoother than v16b-p1. Brake test: no crashes into stopped cars (first model to manage it; v16b-p1 3 of 12). Still about 1 s late when the car ahead brakes in an emergency: it now brakes at about 6 m/s² (v17-p1 4) but ran into it in 18 of 24 such tests. Sharp bends still too fast"
+    },
+    "v17-p1": {
+      "label": "v17-p1 (experiment, not safe): v16b-p1 retaught by the gliding expert, plus bend worlds. Much smoother (12 drives each against v16b-p1: braking for nothing 4% of the time against 11%, half the gas/brake switches and half the jerk) but it reacts late to a car slowing ahead and brakes too gently: rear-ended it in 5 of 12 heavy-traffic and 5 of 12 stop-and-go drives (v16b-p1 2 and 2). Bends: keeps nearer the middle on gentle bends, still takes sharp ones (130-200 m) at about 58 mph. v17b, firmer when the gap closes, to follow"
+    },
+    "v16b-p1": {
+      "label": "v16b-p1 (experiment): v16a-p1 trained further with sharp bends drawn 8 times as often. Turns more in sharp bends than v15 but not enough (world 4: off its lane or crashed in 5 of 15 drives, v15 5); against v15 on the same 12 drives each: a little smoother in stop-and-go but brakes for nothing a little more in heavy traffic (11% against 9%), 2 crashes in each set against 1; brake test to come"
+    },
+    "v16a-p1": {
+      "label": "v16a-p1 (experiment): v15 with a sharper zoomed view (a lens twice as narrow, to see stopped cars further off), world 4 and its own mistakes on bends, in heavy traffic, at cut-ins and stopped cars. Keeps nearer the middle of its lane on straights; on world 4 sharp bends leaves its lane as often as v15 (6 of 15 drives); not tested in traffic"
+    }
+  }
+}
