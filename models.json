@@ -125,7 +125,7 @@
       "minRuntime": 2
     },
     "v29-p5": {
-      "label": "v29-p5 (7-camera, preview \u2014 closed-loop evals running): warm-started from clean v29-p3 on ~310 new audited runs from 18 live v29-p4 flags (plus all v29-p4 data). Fixes active-corridor lead tracking & mid-LC target-lane braking, restores strict fast-rear/blindspot LC safety without sacrificing snappy initiation, cuts faster-lead full-slam reaction delay, adds bounded intra-lane cut-in nudge, and strengthens multi-lane curve-exit centering. Gate-1 probe: lc_clear 96.0%, lc_blocked 82.1%, evade_open 91.1%, evade_blocked 98.3%, blindspot F1 97.0%, fast-rear recall 77.4%. Full 21-suite closed-loop evals running now.",
+      "label": "v29-p5 (7-camera, tested preview \u2014 best 7-cam yet, not default): warm-started from clean v29-p3 on 305 new audited runs from 18 live v29-p4 flags (fixing active-corridor lead labels during LC, fast-rear safety, faster-lead slams & curve-exit centering). 21-suite evals: v29-lc-live 8/8 done 0 crashes 8/8 LC runs (v29-p4: 3/8, 5 crashes); v29-lc-safety 14/14 0 crashes; flag-lc-resp 10/10 (2.53 s); ramps-full 10/10 0 crashes (p4: 7/10, 3 crashes); phantom ALL-TIME RECORD 1.8% & 0.0 brakes/10 min at 48.7 mph (0/6 crashes); real-rain 2.0% & 0.0 brakes/10 min (0/4 crashes); jam-brakes 36/36; tr-brakes 46/48 (2 crashes vs p3 5); brakes 33/36 0 crashes (p4: 28/36); curves-center 6/6 0 crashes 0 exits (17.6 cm); loopty-unseen 1st model to finish s992-64212 (s991 3.0-4.5 cm); lc_noexit_left 0.95 m (p4: 2.84 m); mid-LC braking -5.2 m/s\u00b2 (p3: -0.4); Gate-1 blindspot F1 97.1% & fast-rear recall 77.4%. Remaining: stopgo 1/6 crash, lc_mid_slam extreme -8.8 m/s\u00b2 stops, w4-real-fog 6.0% phantom.",
       "minRuntime": 2
     },
     "v29-p4": {
