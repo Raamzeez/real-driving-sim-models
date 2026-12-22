@@ -125,7 +125,7 @@
       "minRuntime": 2
     },
     "v29-p8": {
-      "label": "v29-p8 (7-camera, preview \u2014 closed-loop evals running): warm-started from v29-p7 on 460 new audited 7-cam runs (36 live v29-p7 flags). Adds apex crash-avoidance evasion (braking cut-ins, side-drifters, violent slashers, multi-lane pileups/shoulder escape, zero STICKY evade lag, 0.48*v crisp swerve + 75% lateral grip), restores brisk highway gliding pace & crushes mid/far phantom braking, cures empty-curve false-evade barrier drift, adds intermittent no-lane-lines centering, and hardens stop-and-go pickup/box-truck stops. Gate-1 probe: lc_clear 89.9%, lc_blocked 86.2%, evade_open 93.2%, evade_blocked 93.4%, blindspot F1 97.1%, fast-rear recall 79.2%. Full 24-suite closed-loop evals running now.",
+      "label": "v29-p8 (7-camera, tested \u2014 24 suites): Apex Crash-Avoidance Evasion, Brisk Glide & Stop-Go Precision (460 audited runs from 36 v29-p7 flags). Records: FIRST-EVER tr-brakes 48/48 (0 cr, 0 ex), flag-p7 25/26 (RECORD), flag-p6 19/28 (evade_slam_fast 4/6, w4_blizzard 2/2), flag-p5 14/20 (lc_mid_slam 0/6->3/6), stopgo 6/6 (0 cr, 6.4% gap<1s), real-rain 0.5% phantom (RECORD), w4-real-fog 1.7% phantom, flag-far-slam & flag-slam 0 cr, v29-lc-live 7/8, flag-lc-resp 10/10 (2.06s), flag-p8 w4_night_suv 2/2 (0 cr). Gate-1 evade_open 93.2% (RECORD). Trade-off: eager mode 3/4 swerves cause extra 0-crash lane exits on calm straight-road slowing twins (v23- 16 ex, jam 4 ex) & curves (2 ex).",
       "minRuntime": 2
     },
     "v29-p7": {
