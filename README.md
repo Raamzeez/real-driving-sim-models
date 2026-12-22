@@ -173,3 +173,4 @@ for all 11 models). Every brake test and phantom test of v8 to v14 so far drove 
 - `v29-p6/` — 7-camera v29-p6 preview (crisp evasive swerves, mid-LC abort/braking, 85+ mph fast-rear safety, curved LC centering, snow/blizzard & unmarked-road driving; `minRuntime: 2`)
 - `v29-p7/` — 7-camera v29-p7 preview (zero-cutoff long-wait LC safety, agentic blinker auto-cancel, full-grip crisp evasive swerves, silky low-speed steering & calm gentle-tap/curve braking; `minRuntime: 2`)
 - `v29-p8/` — 7-camera v29-p8 preview (apex crash-avoidance evasion, restored brisk glide, zero curve false-evade, intermittent no-markings & stop-go pickup/box-truck precision; `minRuntime: 2`)
+- `v29-p8/` — 7-camera v29-p8 preview (apex crash-avoidance evasion, restored brisk glide, zero curve false-evade, intermittent no-markings & stop-go pickup/box-truck precision; `minRuntime: 2`)
