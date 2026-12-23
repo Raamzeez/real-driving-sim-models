@@ -125,7 +125,7 @@
       "minRuntime": 2
     },
     "v29-p9": {
-      "label": "v29-p9 (7-camera, preview \u2014 closed-loop evals running): warm-started from v29-p8 on 340 new audited 7-cam runs (13 live v29-p8 flags). Adds RL-style differentiable trajectory-collision & expected-crash avoidance loss (--collision-weight 0.45), split-vote evade rescue + calm-road false-evade margin, full low-speed evade ABS, calm faster-cut-in handling (no -5..-6 m/s\u00b2 stabs), prompt shoulder recovery, and World 6 adjacent-semi curve centering + 45m brake-light phantom-brake suppression. Gate-1 probe: lc_clear 85.4%, lc_blocked 85.8%, evade_open 90.6%, evade_blocked 89.4%, blindspot F1 96.4%, fast-rear recall 81.7%. Full 25-suite closed-loop evals running now.",
+      "label": "v29-p9 (7-camera, tested preview): warm-started from v29-p8 on 335 clean 7-cam runs with RL-style collision-avoidance loss (--collision-weight 0.45), split-vote evade rescue & W6 curves. 25-suite closed-loop highlights: record Gate-1 perception (blindspot F1 96.4%, rear MAE 13.3 m, evade_open 90.6%, fast-rear recall 81.7%), record cut-brakes (5 crashes, first <6 ever), huge curve centering leap (curves-center W6 2/2, p95 98->57 cm; bends 0.71 m; w4_blizzard 20 cm), flag-p9 crashes halved (2->1, W6 phantom 4/4), v29-lc-safety 14/14, flag-lc-resp 10/10 (10/10 chg, 2.12 s), stopgo 6/6 (0.17 s react, 5.4% gap<1s). Tradeoffs vs v29-p8: tr-brakes 47/48 (1 cr), phantom 5/6 (1 cr), v29-lc-live 6/8 (2 cr), flag-p7 22/26 (2 cr), and cut-in braking stays firm.",
       "minRuntime": 2
     },
     "v29-p8": {
