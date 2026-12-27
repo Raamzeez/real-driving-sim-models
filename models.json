@@ -2,6 +2,10 @@
   "version": 1,
   "default": "v23-arch-p1",
   "models": {
+    "v30-p3": {
+      "label": "v30-p3 (7-camera, clean-base reset \u2014 preview, not default): fresh heads from v28-p3 vision encoders on 457 clean v30 counterfactual-teacher runs (zero v29-p8..p10 latThreat data, --low-hz-aug, --held-stalk-aug, --evade-folders, odometry single-LC completion, continuous highway steering smoothing & friction-circle braking; minRuntime=4). Matched async 6-8 Hz vs v29-p10: W4 curves 100% PASS (0.57% phantom vs 9.53%, 0 exits vs 1, 0.18 m p95, 10.0/min rev); Real-life W4 rain + W6 fog 100% PASS (0.54% phantom, 2.7/min rev); unseen V4 Terra (210731/801/802) 0/6 crashes & 0.32% phantom; W0 live stalk 0/3 crashes & 0.28 m p95 (v29-p10 1 crash, 1.25 m p95); lc-emerg 0/12 crashes, 0 double-LC, lc_cancel 0.0 m/s\u00b2 (v29-p10 -8.7); restraint 0 false swerves, 5.0-9.3 stabs/10m (v29-p10 70-75/10m & 6-8 cut-in overbrakes up to -8.8); brakes-async orig 12: 3/12 crashes & 0 exits (9/12 in-lane stops, 0 swerves; v29-p10 2 cr + 3 exits + 6 swerves); fresh 24 brakes-async: 11/24 crashes & 0 exits (v29-p10 8 cr + 2 exits + 13 swerves). Known gaps: softer late braking on async tr_cutbrake_pull/tr_cutslow_half/close_hardstop_crawl and lc_slow_jam hesitation. v23-arch-p1 stays the default.",
+      "minRuntime": 4
+    },
     "v0": {
       "label": "v0: the first, from 60 expert drives"
     },
