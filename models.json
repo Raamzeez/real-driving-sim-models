@@ -2,6 +2,10 @@
   "version": 1,
   "default": "v23-arch-p1",
   "models": {
+    "v31-p2": {
+      "label": "v31-p2 (7-camera, pass2.pt \u2014 preview, closed-loop evals running): car-agnostic calib[6] + 5 zero-init decoupled residual branches on frozen v30-p5 base + 131 clean --rig-jitter runs (minRuntime=5). Full val (244 drives): val_loss 2.226, holding [+0.022, +0.023] m/s\u00b2, speeding_up 1.058 m/s\u00b2 (+11% vs v30-p5), side_1s 6.10 cm. Held-out 270-clip 10-axis gate (20 Hz / 7 Hz vs v30-p5): hard braking -6.14/-6.17 vs -5.95/-5.98 m/s\u00b2 (fresh cut-in -4.99/-5.20 vs -4.80/-5.01, brk_ratio 0.987 vs 0.955), <6m creep p95 0.97/1.02 vs 1.24/1.31 m/s (-22%), tall-rig <10m gap MAE 3.00/3.26 vs 3.90/4.19 m (-23%, bias +1.66/+1.89 vs +2.71/+2.95 m), lc_safe open 87.7%/87.0% & blocked 83.2%/83.3%, calm unavoidable FP 0.0%, close centering 2.6 cm. Full closed-loop evals (incl. held-out defender/sportage/eclass/taycan) running now; v23-arch-p1 stays default.",
+      "minRuntime": 5
+    },
     "v30-p5": {
       "label": "v30-p5 \u00b7 7 cameras \u00b7 pass2.pt (evaluated, known limitations \u2014 not default). Stronger, calmer emergency braking than v30-p4 across 141 closed-loop runs: 0/48 crashes in brake tests (brakes-fresh24 0/24, brakes-async7hz 0/12 vs 1/12, brakes-20hz 0/12; 43\u201351% less phantom braking & 33\u201338% fewer stabs; 20 Hz missed braking 25.2%\u219212.2% PASS), evade 2/12 vs 3/12, 0/3 w0-stalk crashes, +1.0\u20131.4 mph brisker cruising, and 100% PASS on W4 curves, unseen V4 Terra, rain/fog, and multi-car r8/mazda3/ev curves (minRuntime=4). Known limitations: merged ahead of fast-approaching convoy traffic in 2/2 targeted convoy runs (1.7\u20134.4 m gap), brakes late at 6\u20138 Hz (39\u201341% missed on brake suites; restraint-async7hz 22.8%), still overbrakes on some calm cut-ins (3 at 20 Hz incl. -7.0 m/s\u00b2; 5 milder -3.5..-4.1 at 6\u20138 Hz), lc_slow_jam 2/2 fail, and crashes 2/2 in sudden lc_shoulder wreck tests. v23-arch-p1 remains default.",
       "minRuntime": 4
