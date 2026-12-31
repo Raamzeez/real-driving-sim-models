@@ -180,3 +180,4 @@ for all 11 models). Every brake test and phantom test of v8 to v14 so far drove 
 - `v30-p4/` — 7-camera calm-distilled v30-p4 (0/24 crashes on unseen brakes-fresh24 vs 11/24 in v30-p3, 100% PASS on W4 curves, unseen V4 Terra & Real-life rain/fog; `minRuntime: 4`)
 - `v30-p5/` — 7-camera v30-p5 (`pass2.pt`: sawtooth-free glide teacher, rear-TTC LC DAgger, symmetric fresh-cutin lead calibration, brisk accel recovery, close-stop & multi-car r8/mazda3/ev diversity; `minRuntime: 4`)
 - `v31-p2/` — 7-camera v31-p2 (car-agnostic calib[6] + zero-init decoupled residual branches on v30-p5 base; `minRuntime: 5`)
+- `v31-p2/` — 7-camera v31-p2 (car-agnostic calib[6] + zero-init decoupled residual branches on v30-p5 base; `minRuntime: 5`)
