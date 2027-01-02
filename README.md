@@ -181,3 +181,4 @@ for all 11 models). Every brake test and phantom test of v8 to v14 so far drove 
 - `v30-p5/` — 7-camera v30-p5 (`pass2.pt`: sawtooth-free glide teacher, rear-TTC LC DAgger, symmetric fresh-cutin lead calibration, brisk accel recovery, close-stop & multi-car r8/mazda3/ev diversity; `minRuntime: 4`)
 - `v31-p2/` — 7-camera v31-p2 (car-agnostic calib[6] + zero-init decoupled residual branches on v30-p5 base; `minRuntime: 5`)
 - `v31-p2/` — 7-camera v31-p2 (car-agnostic calib[6] + zero-init decoupled residual branches on v30-p5 base; `minRuntime: 5`)
+- `v32-p2/` — 7-camera v32-p2 (multi-road highway + ramps + 1-lane yellow-line & city streets, parallel 4L×384d tower, cond[7], dedicated arc-length/heading street decoder on frozen v31-p2 base; `minRuntime: 6`)
